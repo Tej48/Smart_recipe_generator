@@ -1,0 +1,27 @@
+
+{% extends 'layout.html' %}
+{% block content %}
+<div class="bg-white p-6 rounded shadow">
+  <div class="flex justify-between items-center">
+    <h1 class="text-2xl font-bold">{{ recipe.name }}</h1>
+    <div class="text-sm text-gray-600">{{ recipe.type }} • {{ recipe.difficulty }} • {{ recipe.time }} mins</div>
+  </div>
+  <div class="mt-4 grid md:grid-cols-2 gap-6">
+    <div>
+      <h3 class="font-semibold">Ingredients</h3>
+      <ul class="list-disc ml-5 mt-2 text-gray-700">
+        {% for i in recipe.ingredients %}<li>{{ i }}</li>{% endfor %}
+      </ul>
+    </div>
+    <div>
+      <h3 class="font-semibold">Steps</h3>
+      <ol class="list-decimal ml-5 mt-2 text-gray-700">
+        {% for s in recipe.steps %}<li class="mb-1">{{ s }}</li>{% endfor %}
+      </ol>
+    </div>
+  </div>
+  <div class="mt-4">
+    <a href="{{ url_for('index') }}" class="text-sm text-indigo-600">← Back to search</a>
+  </div>
+</div>
+{% endblock %}

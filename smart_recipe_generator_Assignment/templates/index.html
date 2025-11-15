@@ -1,0 +1,37 @@
+
+{% extends 'layout.html' %}
+{% block content %}
+<div class="bg-white p-6 rounded shadow">
+  <h1 class="text-2xl font-bold mb-2">Find recipes with what you have</h1>
+  <form method="post" class="grid grid-cols-1 gap-3">
+    <label class="text-sm">Ingredients (comma separated)</label>
+    <input id="ingredients" name="ingredients" type="text" class="border p-2 rounded" placeholder="e.g. rice, tomato, onion" required>
+    <div class="grid md:grid-cols-4 gap-3">
+      <select name="type" class="border p-2 rounded">
+        <option>Any</option><option>Veg</option><option>Non-Veg</option><option>Vegan</option>
+      </select>
+      <input name="max_time" type="number" min="1" placeholder="Max time (mins)" class="border p-2 rounded">
+      <select name="difficulty" class="border p-2 rounded">
+        <option>Any</option><option>Easy</option><option>Medium</option><option>Hard</option>
+      </select>
+      <div class="flex gap-2">
+        <input name="min_cal" type="number" min="0" placeholder="Min cal" class="border p-2 rounded w-1/2">
+        <input name="max_cal" type="number" min="0" placeholder="Max cal" class="border p-2 rounded w-1/2">
+      </div>
+    </div>
+    <div class="flex gap-3 mt-2">
+      <button type="submit" class="px-4 py-2 bg-indigo-600 text-white rounded">Find</button>
+      <a href="{{ url_for('surprise') }}" class="px-4 py-2 bg-gray-200 rounded">Surprise Me</a>
+    </div>
+  </form>
+</div>
+
+<script>
+// Simple autocomplete using known ingredients provided in template context
+const known = {{ known_ingredients|tojson }};
+const input = document.getElementById('ingredients');
+input.addEventListener('input', function(e){
+    // don't implement dropdown here to keep UI simple; you can query /api/suggest for advanced behavior
+});
+</script>
+{% endblock %}
